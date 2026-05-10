@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulting Collective | FourMinds Solutions Services, Inc.</title>
+  <meta name="description" content="FMSSI Consulting Collective: an interactive overview of our modular consulting model, service components, sample deliverables, delivery approach, FAQs, and engagement guidelines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #eef3ff;
+      --text: #1f2430;
+      --muted: #5e6472;
+      --primary: #3d3ab8;
+      --primary-2: #4fc3f7;
+      --line: #dce4f4;
+      --shadow: 0 16px 40px rgba(32, 45, 90, 0.10);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --content: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(79,195,247,.18), transparent 25%),
+        radial-gradient(circle at bottom right, rgba(61,58,184,.12), transparent 28%),
+        var(--bg);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .shell { width: min(calc(100% - 32px), var(--content)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(246,248,252,0.86);
+      border-bottom: 1px solid rgba(220,228,244,0.9);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(145deg, var(--primary-2), var(--primary));
+      color: white; display: grid; place-items: center; font-weight: 700; font-size: 1.2rem;
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+    .brand-copy strong { display: block; font-size: .98rem; }
+    .brand-copy span { color: var(--muted); font-size: .86rem; }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: flex-end;
+    }
+    .nav a {
+      text-decoration: none; padding: 8px 12px; border-radius: 999px;
+      background: transparent; color: var(--muted); font-size: .9rem;
+    }
+    .nav a:hover, .nav a:focus-visible { background: white; color: var(--primary); outline: none; }
+    .hero {
+      padding: 48px 0 28px;
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px;
+      align-items: stretch;
+    }
+    .hero-card, .panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .hero-card {
+      padding: 34px;
+      position: relative; overflow: hidden;
+    }
+    .hero-card::after {
+      content: ""; position: absolute; inset: auto -60px -80px auto;
+      width: 220px; height: 220px; border-radius: 48px;
+      background: linear-gradient(145deg, rgba(79,195,247,.22), rgba(61,58,184,.18));
+      transform: rotate(25deg);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(61,58,184,.08); color: var(--primary); font-weight: 600; font-size: .84rem;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 { line-height: 1.15; margin: 0; }
+    h1 { font-size: clamp(2.2rem, 4vw, 4.3rem); max-width: 12ch; }
+    .lead { font-size: 1.05rem; color: var(--muted); max-width: 64ch; }
+    .hero-grid {
+      margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .metric {
+      padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-2);
+    }
+    .metric strong { display: block; font-size: 1.15rem; color: var(--primary); }
+    .metric span { color: var(--muted); font-size: .9rem; }
+    .hero-side { display: grid; gap: 18px; }
+    .hero-side .panel { padding: 24px; }
+    .quick-list { margin: 12px 0 0; padding-left: 18px; }
+    .quick-list li { margin: 6px 0; }
+    main section { padding: 20px 0; }
+    .section-head {
+      display: flex; align-items: end; justify-content: space-between; gap: 18px;
+      margin-bottom: 18px;
+    }
+    .section-head p { margin: 0; color: var(--muted); max-width: 62ch; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .card h3 { margin-bottom: 10px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .tagrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .tag {
+      padding: 8px 12px; border-radius: 999px; background: rgba(79,195,247,.14);
+      color: #235b86; font-size: .86rem; font-weight: 500;
+    }
+    .accordion { display: grid; gap: 14px; }
+    .acc-item {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .acc-btn {
+      width: 100%; text-align: left; border: 0; background: transparent; cursor: pointer;
+      padding: 18px 22px; font: inherit; color: inherit; display: flex; justify-content: space-between; gap: 18px;
+      align-items: center;
+    }
+    .acc-btn strong { font-size: 1rem; }
+    .acc-btn span { color: var(--primary); font-weight: 700; font-size: 1.3rem; }
+    .acc-panel {
+      display: none; padding: 0 22px 22px;
+      color: var(--muted); border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(79,195,247,.05), transparent 70%);
+    }
+    .acc-item.open .acc-panel { display: block; }
+    .acc-panel ul { margin: 12px 0 0; padding-left: 18px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .pricing {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .pricing::before {
+      content: ""; position: absolute; top: -30px; right: -30px; width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(79,195,247,.28), transparent 70%);
+    }
+    .pricing h3 { margin-bottom: 8px; }
+    .price { font-size: 1.7rem; font-weight: 700; color: var(--primary); margin: 14px 0 4px; }
+    .duration { color: var(--muted); font-size: .92rem; }
+    .pricing ul, .policy-list, .timeline { padding-left: 18px; }
+    .pricing ul li, .policy-list li, .timeline li { margin: 8px 0; }
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { padding: 16px 18px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { background: rgba(61,58,184,.06); color: var(--primary); font-size: .92rem; }
+    tr:last-child td { border-bottom: 0; }
+    .notice {
+      margin-top: 16px; padding: 18px 20px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(61,58,184,.08), rgba(79,195,247,.10));
+      border: 1px solid rgba(61,58,184,.12); color: #243054;
+    }
+    .cta {
+      margin: 28px 0 48px; padding: 28px; border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--primary), #5754d4 55%, var(--primary-2));
+      color: white; box-shadow: var(--shadow);
+    }
+    .cta p { color: rgba(255,255,255,.88); max-width: 70ch; }
+    .cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 12px 16px; border-radius: 999px; text-decoration: none; font-weight: 600;
+      border: 1px solid rgba(255,255,255,.35);
+    }
+    .btn.primary { background: white; color: var(--primary); }
+    .btn.secondary { color: white; }
+    footer { padding: 0 0 48px; color: var(--muted); font-size: .92rem; }
+    @media (max-width: 980px) {
+      .hero, .cards, .pricing-grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+    }
+    @media (max-width: 760px) {
+      .topbar-inner { align-items: start; flex-direction: column; }
+      .nav { justify-content: flex-start; overflow: auto; padding-bottom: 4px; }
+      .hero-card, .hero-side .panel, .card, .pricing, .cta { padding: 22px; }
+      h1 { max-width: unset; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div class="brand-copy">
+          <strong>FourMinds Solutions Services, Inc.</strong>
+          <span>Consulting Collective • FMSSI service overview</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#policies">Policies</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="overview">
+      <article class="hero-card">
+        <div class="eyebrow">FMSSI Service • Interactive Partner Guide</div>
+        <h1>Consulting Collective</h1>
+        <p class="lead">A flexible, boutique specialist consulting model that lets FMSSI assemble best-fit experts per engagement to support compliance, strategy, digital transformation, healthcare BPO capability building, process design, governance, quality, and workforce readiness.</p>
+        <div class="hero-grid">
+          <div class="metric"><strong>Modular</strong><span>Clients may engage one framework or a full end-to-end program.</span></div>
+          <div class="metric"><strong>Expert-led</strong><span>Workstreams are matched to domain specialists, not a generic bench.</span></div>
+          <div class="metric"><strong>Remote-first</strong><span>Delivery is primarily remote, with optional onsite sessions if needed.</span></div>
+        </div>
+      </article>
+      <div class="hero-side">
+        <aside class="panel">
+          <h2>What this page is for</h2>
+          <p>This page is designed both as a browsable partner reference and as a public source page that can be used by your internal agent. It consolidates the client-facing overview, internal operating model, compliance protocols, consultant matching approach, delivery flow, templates, and engagement policies into one structured resource.</p>
+        </aside>
+        <aside class="panel">
+          <h2>At a glance</h2>
+          <ul class="quick-list">
+            <li>Consulting model: boutique specialist, project-based, output-defined.</li>
+            <li>Typical domains: HIPAA, DPA, URAC, healthcare BPO design, governance, QA, and training.</li>
+            <li>Consultants operate as independent contractors under FMSSI's engagement and quality framework.</li>
+            <li>Pricing and scope are customized per client; figures below are indicative examples only.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>Service model</h2>
+        </div>
+        <p>The Consulting Collective model is built to support high-complexity engagements with a lean, curated team structure. It combines central coordination and quality control with workstream-specific expert assignments.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>How FMSSI delivers</h3>
+          <p>FMSSI uses a consulting collective model: a flexible network of specialists engaged per project, with a central point of contact for coordination and quality assurance. The setup is project-based, output-defined, and designed to scale up or down based on scope.</p>
+          <div class="tagrow">
+            <span class="tag">Boutique specialist model</span>
+            <span class="tag">Lean and cost-efficient</span>
+            <span class="tag">Cross-functional expertise</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Why this model works</h3>
+          <p>It allows FMSSI to curate best-fit specialists, avoid unnecessary overhead, support custom multidisciplinary engagements, and stay agile as requirements evolve. Each project is led by a core team and can include behind-the-scenes contributors such as QA reviewers, documentation specialists, trainers, or compliance SMEs.</p>
+          <div class="tagrow">
+            <span class="tag">Curated consultants</span>
+            <span class="tag">Agile staffing</span>
+            <span class="tag">Functional support roles</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="section-head">
+        <div><h2>Core expertise</h2></div>
+        <p>The service is positioned around operational readiness, regulatory alignment, organizational setup, and capability building. The original materials repeatedly point to healthcare BPO and compliance-heavy use cases.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>What FMSSI can support</th>
+              <th>Typical consultant profile</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HIPAA Compliance Readiness</td>
+              <td>Current-state assessments, privacy and security SOPs, workflows, risk action planning, training, audit-readiness guidance, PHI handling support, and security incident response procedures.</td>
+              <td>U.S. healthcare operations consultant with privacy, security, and audit-readiness experience.</td>
+            </tr>
+            <tr>
+              <td>DPA Compliance Framework</td>
+              <td>NPC-aligned privacy governance, documentation, onboarding support, consent and data subject rights workflows, accountability matrices, DPO advisory support, and privacy impact tools.</td>
+              <td>Philippine privacy advisor with GRC framework design, DPO, and NPC compliance background.</td>
+            </tr>
+            <tr>
+              <td>URAC Accreditation Readiness</td>
+              <td>Gap analysis, documentation mapping, standards-aligned policy and procedure support, internal audit preparation, readiness workshops, and accreditation advisory.</td>
+              <td>Healthcare QA or accreditation specialist experienced in documentation, audits, and standards interpretation.</td>
+            </tr>
+            <tr>
+              <td>Healthcare BPO Capability Setup</td>
+              <td>Operating model design, workflow architecture, talent framework creation, process setup, transition planning, implementation readiness, and workforce strategy.</td>
+              <td>Senior healthcare BPO leader with background in workflows, talent mapping, and operations design.</td>
+            </tr>
+            <tr>
+              <td>Support functions</td>
+              <td>QA review, documentation support, training support, internal reviewer roles, and retainer-based advisory after core implementation.</td>
+              <td>Quality reviewer, trainer, documentation specialist, or compliance SME.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice">The source materials also mention broader strength areas such as digital transformation, process optimization, governance, quality, workforce strategy, privacy, data protection, and risk frameworks. These can be reflected in proposals depending on the client brief.</div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-head">
+        <div><h2>Indicative components</h2></div>
+        <p>The client-facing proposal in your materials presents a modular engagement structure. Because FMSSI customizes proposals per client, the figures below should be treated as reference pricing examples rather than universal published rates.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="pricing">
+          <h3>HIPAA Compliance Readiness</h3>
+          <p>Align operations to U.S. healthcare privacy and security standards through advisory, workflows, training, and documentation support.</p>
+          <div class="price">PHP 550,000</div>
+          <div class="duration">Indicative duration: 2.5 months</div>
+          <ul>
+            <li>HIPAA Privacy and Security SOPs</li>
+            <li>Risk assessment summary and action plan</li>
+            <li>Training deck and PHI handling flowchart</li>
+            <li>Security incident response procedure</li>
+          </ul>
+        </article>
+        <article class="pricing">
+          <h3>URAC Accreditation Readiness</h3>
+          <p>Prepare for payer-oriented healthcare accreditation with structured gap review, documentation, policy work, and readiness support.</p>
+          <div class="price">PHP 620,000</div>
+          <div class="duration">Indicative duration: 3.5 months</div>
+          <ul>
+            <li>Readiness gap assessment report</li>
+            <li>Documentation map</li>
+            <li>Core standards-aligned policy and procedure support</li>
+            <li>Training materials and audit planning templates</li>
+          </ul>
+        </article>
+        <article class="pricing">
+          <h3>DPA Compliance Framework</h3>
+          <p>Build a privacy compliance program aligned to Philippine requirements, with governance structure, documentation, and implementation support.</p>
+          <div class="price">PHP 480,000</div>
+          <div class="duration">Indicative duration: 3 months</div>
+          <ul>
+            <li>Privacy governance manual</li>
+            <li>Role-based accountability matrix</li>
+            <li>Consent and data subject rights workflow</li>
+            <li>DPO checklist and privacy impact assessment tool</li>
+          </ul>
+        </article>
+        <article class="pricing">
+          <h3>Healthcare BPO Capability Setup</h3>
+          <p>Develop the operating model, workflows, talent framework, and transition plan needed to stand up healthcare-focused BPO services.</p>
+          <div class="price">PHP 670,000</div>
+          <div class="duration">Indicative duration: 4 months</div>
+          <ul>
+            <li>End-to-end workflow design</li>
+            <li>Operating model overview</li>
+            <li>Talent framework with role definitions</li>
+            <li>BPO SOPs, playbooks, and readiness checklist</li>
+          </ul>
+        </article>
+      </div>
+      <div class="notice">If all four components are availed sequentially, the source proposal estimated a total implementation span of about 10 months, with some phases potentially run in parallel depending on dependencies and organizational readiness.</div>
+      <div class="cards" style="margin-top:18px;">
+        <article class="card">
+          <h3>Optional advisory retainer</h3>
+          <p>After the core engagement, FMSSI may provide ongoing compliance and implementation support through a retainer covering updates, audit preparation, advisory questions, implementation reviews, and framework-specific guidance.</p>
+          <p style="margin-top:12px;"><strong style="color:var(--primary)">Indicative fee:</strong> PHP 30,000 per framework per month, with a 3-month minimum term in the source example.</p>
+        </article>
+        <article class="card">
+          <h3>Commercial guidance</h3>
+          <p>Partners should position the pricing above as examples drawn from a representative engagement. Final proposals should be client-specific, based on confirmed scope, sequencing, dependencies, consultant matching, and desired delivery speed.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div><h2>How it works</h2></div>
+        <p>The internal documents describe a practical delivery flow that starts with scoping and ends with controlled execution, QA, and, where needed, ongoing advisory support.</p>
+      </div>
+      <div class="card">
+        <ol class="timeline">
+          <li><strong>Scoping phase:</strong> Review client requirements, identify required frameworks and roles, and consider consultant availability, disclosure comfort, and work style.</li>
+          <li><strong>Matching phase:</strong> Assign a primary lead per workstream, identify backup or secondary consultants if needed, and align on role expectations and timelines.</li>
+          <li><strong>Confirmation phase:</strong> Confirm consultant match internally, include the consultant in the brief, and disclose profiles to the client if needed and appropriate.</li>
+          <li><strong>Onboarding and compliance checks:</strong> Complete the consulting agreement, conflict of interest declaration, NDA if needed, disclosure preference logging, capability matrix review, BIR/OR requirements where relevant, and internal onboarding brief.</li>
+          <li><strong>Delivery and QA:</strong> Work remotely by default, route progress through the internal point of contact, review outputs against the delivery quality checklist, and submit in the agreed format.</li>
+          <li><strong>Retainer or transition support:</strong> Continue through framework-specific advisory support, implementation review, or periodic updates where activated.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div><h2>Consultant approach</h2></div>
+        <p>The materials are very clear that FMSSI does not position the service as a fixed bench of full-time generalists. Instead, it uses curated expert matching with strict engagement controls.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Matching principles</h3>
+          <ul class="policy-list">
+            <li>Fit first: capability, track record, availability, and disclosure comfort matter.</li>
+            <li>One lead per framework, with optional support consultants or reviewers.</li>
+            <li>Support roles such as QA reviewer, trainer, or documentation specialist may be pooled or shared.</li>
+            <li>Consultants may decline assignments without penalty if the fit is not right.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Engagement status</h3>
+          <ul class="policy-list">
+            <li>Consultants are independent contractors, not employees.</li>
+            <li>No employer-employee relationship is intended to arise during or after engagement.</li>
+            <li>Consultants are responsible for their own taxes and government compliance requirements.</li>
+            <li>All outputs and deliverables belong to FMSSI and/or the client under the engagement terms.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="deliverables">
+      <div class="section-head">
+        <div><h2>Deliverables and templates</h2></div>
+        <p>Your source materials include both client-facing sample deliverables and internal templates that shape how FMSSI can operationalize the service. The sections below are interactive so partners can browse the details without reading the whole page at once.</p>
+      </div>
+      <div class="accordion">
+        <div class="acc-item open">
+          <button class="acc-btn" type="button"><strong>Client-facing sample deliverables</strong><span>−</span></button>
+          <div class="acc-panel">
+            <ul>
+              <li><strong>HIPAA:</strong> privacy and security SOPs, risk assessment summary, action plan, training deck, PHI handling flowchart, and security incident response procedure.</li>
+              <li><strong>DPA:</strong> privacy governance manual, accountability matrix, consent and data subject rights workflow, DPO checklist, and privacy impact assessment tool with guide.</li>
+              <li><strong>URAC:</strong> readiness gap assessment report, documentation map, policy and procedure manual aligned to core standards, SME training deck, and internal audit plan template.</li>
+              <li><strong>Healthcare BPO setup:</strong> workflow design, operating model overview, talent framework, SOPs and playbooks, and implementation readiness checklist.</li>
+            </ul>
+            <p>These are described in the client-facing document as redacted, template-based, permission-cleared, or demonstration-ready samples. Full deliverables are intended to be co-developed and localized to each client's systems, culture, workflows, and implementation reality.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" type="button"><strong>Internal templates included in the source pack</strong><span>+</span></button>
+          <div class="acc-panel">
+            <ul>
+              <li>Consultant Engagement Agreement draft</li>
+              <li>Consultant Onboarding and Compliance Checklist</li>
+              <li>Conflict of Interest Declaration Form</li>
+              <li>Internal Role and Workstream Assignment Sheet</li>
+              <li>Time Tracking and Billing Log</li>
+              <li>Delivery Quality Checklist</li>
+            </ul>
+            <p>These templates reinforce that the Consulting Collective is not only a sales concept but an operational model with documented onboarding, assignment, billing, and quality controls.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" type="button"><strong>What the quality review checks before release</strong><span>+</span></button>
+          <div class="acc-panel">
+            <ul>
+              <li>Scope and objectives are fully addressed.</li>
+              <li>Deliverable type matches what was promised.</li>
+              <li>Structure, headings, formatting, and clarity are consistent.</li>
+              <li>Regulatory references are correct and factual risks are controlled.</li>
+              <li>Tone is professional, clear, and suitable for healthcare or BPO audiences.</li>
+              <li>Typos, versioning, and archival steps are completed before release.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" type="button"><strong>Internal onboarding expectations for consultants</strong><span>+</span></button>
+          <div class="acc-panel">
+            <ul>
+              <li>Align with the delivery quality checklist.</li>
+              <li>Submit deliverables in shared or collaborative formats as required.</li>
+              <li>Respect client and internal timelines.</li>
+              <li>Follow disclosure and identity handling protocols.</li>
+              <li>Observe confidentiality and non-solicitation provisions.</li>
+              <li>Escalate delays, scope concerns, or red flags early.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faqs">
+      <div class="section-head">
+        <div><h2>Frequently asked questions</h2></div>
+        <p>These FAQs are adapted directly from the client-facing content, with wording normalized for a general FMSSI service page.</p>
+      </div>
+      <div class="accordion">
+        <div class="acc-item"><button class="acc-btn" type="button"><strong>Are the services modular or bundled?</strong><span>+</span></button><div class="acc-panel"><p>The services are modular. A client may engage only one framework, such as HIPAA readiness or URAC accreditation readiness, or pursue a full multi-framework program.</p></div></div>
+        <div class="acc-item"><button class="acc-btn" type="button"><strong>Can components run in parallel?</strong><span>+</span></button><div class="acc-panel"><p>Yes, where feasible. The base planning logic is often sequential to protect readiness, interdependencies, and quality assurance, but some phases may overlap when the delivery plan allows it.</p></div></div>
+        <div class="acc-item"><button class="acc-btn" type="button"><strong>How are consultants selected?</strong><span>+</span></button><div class="acc-panel"><p>Consultants are matched to each workstream based on expertise, credentials, regulatory or operational fit, availability, and the nature of the client requirement.</p></div></div>
+        <div class="acc-item"><button class="acc-btn" type="button"><strong>Will the client know who the consultants are?</strong><span>+</span></button><div class="acc-panel"><p>Consultant profiles may be shared once scope is finalized and when requested. In some cases, anonymized credentials and redacted case examples may be used when full disclosure is not appropriate.</p></div></div>
+        <div class="acc-item"><button class="acc-btn" type="button"><strong>Are the consultants full-time FMSSI staff?</strong><span>+</span></button><div class="acc-panel"><p>No. The model is a curated consulting collective of specialists engaged per project rather than a fixed bench of full-time generalists.</p></div></div>
+        <div class="acc-item"><button class="acc-btn" type="button"><strong>Can the client meet the consultants before starting?</strong><span>+</span></button><div class="acc-panel"><p>Yes. Once roles are confirmed, FMSSI can facilitate introductions as needed.</p></div></div>
+        <div class="acc-item"><button class="acc-btn" type="button"><strong>Are prices fixed?</strong><span>+</span></button><div class="acc-panel"><p>Pricing is generally fixed for an agreed scope, unless the scope changes. Retainers are typically billed monthly after the core project work is complete.</p></div></div>
+        <div class="acc-item"><button class="acc-btn" type="button"><strong>What if a client wants only one framework?</strong><span>+</span></button><div class="acc-panel"><p>That is allowed. The service is modular, so a client can avail of a single framework only.</p></div></div>
+        <div class="acc-item"><button class="acc-btn" type="button"><strong>Are travel costs included?</strong><span>+</span></button><div class="acc-panel"><p>No. The default delivery setup is remote-first, and travel is billed separately when needed.</p></div></div>
+        <div class="acc-item"><button class="acc-btn" type="button"><strong>Can FMSSI support NPC registration or DPO advisory?</strong><span>+</span></button><div class="acc-panel"><p>Yes. The internal protocols indicate support for document preparation, implementation guidance, and DPO advisory where required, while clarifying the exact role and legal arrangement per engagement.</p></div></div>
+        <div class="acc-item"><button class="acc-btn" type="button"><strong>Will FMSSI act as the official DPO or HIPAA officer?</strong><span>+</span></button><div class="acc-panel"><p>The default posture is advisory rather than appointment as an official officer, unless separately agreed in the engagement terms.</p></div></div>
+      </div>
+    </section>
+
+    <section id="policies">
+      <div class="section-head">
+        <div><h2>Policies and guardrails</h2></div>
+        <p>The internal materials add important nuance on confidentiality, disclosure, conflicts, documentation, and labor or compliance alignment. Those details are useful for both partners and agent grounding.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Confidentiality and ethics</h3>
+          <ul class="policy-list">
+            <li>Client information, strategies, processes, and documentation are treated as confidential throughout the engagement.</li>
+            <li>Mutual non-disclosure agreements can be executed when needed.</li>
+            <li>Consultants operate under ethical and professional standards, and must not use client data outside project scope.</li>
+            <li>Conflict-of-interest declarations are required, and new conflicts must be disclosed immediately.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Disclosure and identity handling</h3>
+          <ul class="policy-list">
+            <li>Proposal stage: names may be optional, with credentials or anonymized examples shared upon request.</li>
+            <li>Post-scoping, pre-kickoff: matched consultant profiles may be disclosed upon client alignment.</li>
+            <li>Active engagement: key consultants interfacing with the client are disclosed with consent.</li>
+            <li>If a consultant prefers to remain undisclosed, FMSSI can route work through a disclosed lead or provide anonymized materials.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Compliance and contracting</h3>
+          <ul class="policy-list">
+            <li>Consultants are documented as independent professionals with non-employment contracting terms.</li>
+            <li>Tax, BIR, invoice, and receipt requirements are handled during onboarding where applicable.</li>
+            <li>Longer or higher-value engagements may warrant additional legal review.</li>
+            <li>Framework-specific assignments are expected to align with actual qualifications and experience.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Internal coordination</h3>
+          <ul class="policy-list">
+            <li>A central point of contact monitors progress, reviews outputs, and supports consultant alignment.</li>
+            <li>Time logs and billing sheets may be submitted monthly or per milestone.</li>
+            <li>Assignment matrices, version control, and reviewer roles are part of the model.</li>
+            <li>New consultants added mid-project should still go through the same compliance checklist.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div><h2>Positioning notes for partners</h2></div>
+        <p>This section translates the source material into practical sales or partner talking points without removing the nuance of the operating model.</p>
+      </div>
+      <div class="card">
+        <ul class="policy-list">
+          <li>Present Consulting Collective as an FMSSI service built for specialized, high-complexity, modular engagements.</li>
+          <li>Emphasize that consultant matching is deliberate and role-based, not generic staffing.</li>
+          <li>Use the indicative pricing and durations only as examples, since FMSSI customizes commercial proposals per client.</li>
+          <li>Position disclosure flexibility as a controlled professional practice, not a lack of transparency.</li>
+          <li>When discussing compliance-heavy work, be careful to state whether FMSSI is acting in an advisory capacity or under a separate formal appointment.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="shell">
+    This page consolidates material from the client-facing overview, internal operating model, and template documents you provided, normalized under the FMSSI brand for partner use.
+  </footer>
+
+  <script>
+    document.querySelectorAll('.acc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const open = item.classList.toggle('open');
+        btn.querySelector('span').textContent = open ? '−' : '+';
+      });
+    });
+  </script>
+</body>
+</html>
